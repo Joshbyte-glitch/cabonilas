@@ -1,0 +1,6 @@
+import { Link } from 'react-router-dom';
+import { notes } from '../data/content';
+import { Container, Section, Card } from '../components/UI';
+import { Seo } from '../components/Seo';
+
+export default function Notes(){return <><Seo title="Notes" description="Short articles about networking, IT support, Linux, and cybersecurity fundamentals." path="/notes"/><Section><Container><p className="text-sm font-bold uppercase tracking-[.18em] text-accent-600">Writing</p><h1 className="mt-3 font-display text-5xl font-bold">Notes</h1><div className="mt-10 grid gap-6">{notes.map(note=><Card key={note.slug} className="p-7 transition hover:-translate-y-1"><Link to={`/notes/${note.slug}`}><div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-sm font-bold text-accent-600">{new Date(note.date).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} · {note.readTime}</p><h2 className="mt-2 font-display text-3xl font-bold">{note.title}</h2><p className="mt-3 max-w-2xl leading-7 text-slate-600 dark:text-slate-300">{note.excerpt}</p></div><span className="shrink-0 font-bold text-accent-700">Read note →</span></div></Link></Card>)}</div></Container></Section></>}

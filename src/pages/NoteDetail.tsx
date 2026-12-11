@@ -1,0 +1,7 @@
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import { notes } from '../data/content';
+import { Container, Section } from '../components/UI';
+import { Seo } from '../components/Seo';
+
+export default function NoteDetail(){const {slug}=useParams();const note=notes.find(n=>n.slug===slug);if(!note)return <><Seo title="Note not found" description="The requested note could not be found."/><Section><Container><h1 className="text-4xl font-bold">Note not found</h1><Link to="/notes" className="mt-5 inline-block text-accent-700">← Back to notes</Link></Container></Section></>;return <><Seo title={note.title} description={note.excerpt} path={`/notes/${note.slug}`}/><Section><Container><article className="mx-auto max-w-3xl"><Link to="/notes" className="inline-flex items-center gap-2 text-sm font-bold text-slate-500"><ArrowLeft size={16}/> All notes</Link><p className="mt-10 text-sm font-bold text-accent-600">{new Date(note.date).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} · {note.readTime} read</p><h1 className="mt-4 font-display text-5xl font-bold leading-tight">{note.title}</h1><p className="mt-6 text-xl leading-8 text-slate-600 dark:text-slate-300">{note.excerpt}</p><div className="mt-10 space-y-6">{note.content.map(p=><p key={p} className="text-lg leading-8 text-slate-700 dark:text-slate-200">{p}</p>)}</div></article></Container></Section></>}
